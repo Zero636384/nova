@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090812">
+  <meta name="description" content="Nova – dein lokaler KI-Workspace für Chats, Projekte, Video-Edits und Roblox Studio.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/nova-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Nova — Your AI workspace</title>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand-row">
+        <img src="assets/nova-192.png" class="brand-icon" alt="Nova Logo">
+        <div><div class="brand-name">nova<span>✦</span></div><div class="brand-sub">YOUR AI WORKSPACE</div></div>
+        <button class="icon-btn sidebar-close" data-action="sidebar-close" aria-label="Menü schließen">×</button>
+      </div>
+      <button class="new-chat-btn" data-action="new-chat"><span>＋</span> Neuer Chat</button>
+      <nav class="main-nav">
+        <button data-nav="chat" class="nav-item active"><span class="nav-ico">◈</span> Chat <kbd>⌘ K</kbd></button>
+        <button data-nav="projects" class="nav-item"><span class="nav-ico">▣</span> Projekte</button>
+        <div class="nav-label">WORKSPACES</div>
+        <button data-nav="editor" class="nav-item"><span class="nav-ico violet">▶</span> Video Editor <span class="nav-tag">BETA</span></button>
+        <button data-nav="roblox" class="nav-item"><span class="nav-ico blue">▦</span> Roblox Studio</button>
+        <button data-nav="sounds" class="nav-item"><span class="nav-ico pink">♫</span> Sound Lab</button>
+        <div class="nav-label">PERSONALISIEREN</div>
+        <button data-nav="extensions" class="nav-item"><span class="nav-ico">✧</span> Erweiterungen</button>
+        <button data-nav="settings" class="nav-item"><span class="nav-ico">⚙</span> Einstellungen</button>
+      </nav>
+      <div class="sidebar-projects">
+        <div class="sidebar-section-head"><span>Deine Projekte</span><button data-action="create-project" class="tiny-add">＋</button></div>
+        <div id="project-list" class="project-list"></div>
+        <div class="sidebar-section-head" style="padding-top:14px"><span>Letzte Chats</span></div>
+        <div id="chat-list" class="project-list"></div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="local-pill"><span class="green-dot"></span><span>Lokaler Speicher aktiv</span></div>
+        <div class="profile-row"><div class="avatar">N</div><div class="profile-text"><b>Nova Workspace</b><small>Free-first · lokal</small></div><button class="icon-btn" data-nav="settings" aria-label="Einstellungen">⚙</button></div>
+      </div>
+    </aside>
+    <div id="scrim" class="scrim" data-action="sidebar-close"></div>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-btn menu-btn" data-action="sidebar-open" aria-label="Menü öffnen">☰</button><div class="crumb" id="crumb">Nova <span>/</span> Chat</div></div>
+        <div class="topbar-right"><div class="model-status"><span class="status-pulse"></span><span id="top-model">Auto · Free-first</span></div><button class="icon-btn" data-nav="settings" aria-label="Einstellungen">⚙</button></div>
+      </header>
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <input id="file-picker" type="file" accept="video/*,image/*,audio/*" multiple hidden>
+  <script src="app.js"></script>
+</body>
+</html>

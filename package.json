@@ -1,0 +1,20 @@
+{
+  "name": "nova-local-ai-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first installable Nova PWA",
+  "scripts": {
+    "serve": "node server.js",
+    "prepare:web": "node scripts/prepare-web.js",
+    "android:setup": "npm run prepare:web && cap add android",
+    "android:sync": "npm run prepare:web && cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/android": "^9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1"
+  }
+}
